@@ -19,6 +19,9 @@ jobs:
         run: npm ci
       - name: Classroom completion check
         run: npm run check:complete
-      # TODO(student): replace this fail-closed placeholder with test and audit steps.
+      - name: Run automated tests
+        run: npm test
+      - name: Dependency security check
+        run: npm audit --audit-level=high
       - name: Complete verification workflow
         run: node -e "throw new Error('Complete the classroom workflow')"
