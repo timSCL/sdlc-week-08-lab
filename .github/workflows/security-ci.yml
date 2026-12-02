@@ -1,0 +1,24 @@
+name: Security Verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26.13.1'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Classroom completion check
+        run: npm run check:complete
+      # TODO(student): replace this fail-closed placeholder with test and audit steps.
+      - name: Complete verification workflow
+        run: node -e "throw new Error('Complete the classroom workflow')"
